@@ -16,3 +16,6 @@ Both are about 1.7 m tall at bind pose.
 - **Size:** 28-45 MB each is mostly textures; budget and compression (`meshy.lods`, texture resize) are needed before shipping or publishing.
 - **Licence/provenance unknown.** Filenames carry no plan, visibility or job id. Nothing from this folder may go in a public repo until the user records the Meshy plan tier and whether each model was published to the Meshy Community.
 - Not yet checked: textures visually, scale/units, facing direction, bounds drift during clips.
+
+## Provenance (user-stated 2026-11-22)
+- Colby and Parkway Pete: Meshy **Pro** plan, **not published** to the Meshy Community. Per the factory research (Meshy help articles; full ToS not yet read) paid-plan output is privately owned, so these two are likely redistributable. Still to do: record jobId/prompt, and resolve the IP blocks (costume marks, real-person likenesses) before any public release.

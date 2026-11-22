@@ -30,3 +30,6 @@ Resolved and pruned 2026-11-22: character list (STORY-BIBLE.md); Key Bridge leve
 23. **Scale:** relative sizes (Colby vs Kujo vs Tripper vs Pete vs humans)? Sheets have no scale cue.
 24. **Idle clips:** generate in Meshy or author for Colby and Pete? Which retarget approach for the rig mismatch?
 25. **Chat residue:** `You-said-How-can-I-interact-with-Blender-models-th.md` is tooling, not story; is it to be used in the pipeline plan?
+
+## Decisions (2026-11-22)
+- Story direction: a mix of the comic's Dundalk rescue and the Odyssey frame, with the human waste treatment facility in Dundalk as the main enemy. Remaining questions above may be answered later; they do not block engine/gameplay-core work.
