@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "id": "l3-key-bridge",
+  "name": "Patapsco & Key Bridge Crossing — Aeolus Winds",
+  "bounds": { "min": [-14, -2, -25], "max": [14, 12, 25] },
+  "nav": { "cellSize": 0.5 },
+  "locomotion": { "radius": 0.42, "height": 1.55, "stepHeight": 0.4, "slopeLimitDeg": 50 },
+  "pieces": [
+    { "id": "bridge_deck", "type": "box", "pos": [0, -0.5, 0], "size": [16, 1, 48] },
+    { "id": "rail_west", "type": "box", "pos": [-7.5, 1.0, 0], "size": [1, 2, 48] },
+    { "id": "rail_east", "type": "box", "pos": [7.5, 1.0, 0], "size": [1, 2, 48] },
+    { "id": "wall_south", "type": "box", "pos": [0, 1.0, -23.5], "size": [16, 2, 1] },
+    { "id": "wall_north", "type": "box", "pos": [0, 1.0, 23.5], "size": [16, 2, 1] },
+    { "id": "truss_overlook", "type": "box", "pos": [-4.75, 0.7, 4], "size": [4.5, 1.4, 6] },
+    { "id": "truss_ramp", "type": "ramp", "pos": [-4.75, 0.7, -1.25], "size": [2.8, 1.4, 4.5], "yaw": 0 },
+    { "id": "truss_pylon_w1", "type": "box", "pos": [-6.2, 1.5, -14], "size": [1.2, 3.0, 1.2] },
+    { "id": "truss_pylon_e1", "type": "box", "pos": [6.2, 1.5, -14], "size": [1.2, 3.0, 1.2] },
+    { "id": "truss_pylon_w2", "type": "box", "pos": [-6.2, 1.5, 12], "size": [1.2, 3.0, 1.2] },
+    { "id": "truss_pylon_e2", "type": "box", "pos": [6.2, 1.5, 12], "size": [1.2, 3.0, 1.2] },
+    { "id": "barrier_mid_e", "type": "box", "pos": [4.5, 0.6, -2], "size": [2.2, 1.2, 1.0] }
+  ],
+  "spawns": [
+    { "id": "player_start", "kind": "player", "pos": [0, 0, -19], "yaw": 0 },
+    { "id": "memorial_lantern", "kind": "npc", "archetype": "memorial_lantern", "pos": [0, 0, -8], "yaw": 180 },
+    { "id": "siren_1", "kind": "enemy", "config": "ai-ranged", "archetype": "siren_tower", "pos": [-4.75, 1.4, 4], "yaw": 180 },
+    { "id": "siren_2", "kind": "enemy", "config": "ai-ranged", "archetype": "siren_tower", "pos": [4.5, 0, 8], "yaw": 180 },
+    { "id": "siren_3", "kind": "enemy", "config": "ai-ranged", "archetype": "siren_tower", "pos": [-3.5, 0, 15], "yaw": 180 },
+    { "id": "gift_earmuffs", "kind": "pickup", "archetype": "gift_earmuffs", "pos": [0, 0, -2] },
+    { "id": "pickup_heart_1", "kind": "pickup", "archetype": "heart_crab", "pos": [4.5, 0, 1] },
+    { "id": "pickup_cap_1", "kind": "pickup", "archetype": "bottlecap", "pos": [-4, 0, -12] },
+    { "id": "pickup_muse_1", "kind": "pickup", "archetype": "muse_token", "pos": [-4.75, 1.4, 5.5] }
+  ],
+  "hazards": [
+    { "id": "wind_lane_1", "kind": "gas", "tag": "wind", "shape": "box", "pos": [0, 1.5, 2], "size": [13, 3, 5], "dps": 0, "windForce": [5.5, 0, 0] },
+    { "id": "wind_lane_2", "kind": "gas", "tag": "wind", "shape": "box", "pos": [0, 1.5, 13], "size": [13, 3, 5], "dps": 0, "windForce": [-5.5, 0, 0] }
+  ],
+  "triggers": [
+    { "id": "memorial_interact", "shape": "cylinder", "pos": [0, 0.5, -8], "radius": 2.5, "height": 2.5, "event": "memorial.light", "once": true },
+    { "id": "exit_stage", "shape": "cylinder", "pos": [0, 0.5, 20], "radius": 2.5, "height": 2.5, "event": "level.exit", "once": true }
+  ],
+  "checkpoints": [
+    { "id": "cp_start", "pos": [0, 0, -19], "radius": 3, "respawn": "player_start" },
+    { "id": "cp_midspan", "pos": [0, 0, -2], "radius": 3 }
+  ]
+}

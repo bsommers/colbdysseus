@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "l2-marine-terminal",
+  "name": "Dundalk Marine Terminal — Cyclops Yard",
+  "bounds": { "min": [-26, -2, -26], "max": [26, 12, 26] },
+  "nav": { "cellSize": 0.5 },
+  "locomotion": { "radius": 0.42, "height": 1.55, "stepHeight": 0.4, "slopeLimitDeg": 50 },
+  "pieces": [
+    { "id": "yard_floor", "type": "box", "pos": [0, -0.5, 0], "size": [50, 1, 50] },
+    { "id": "wall_north", "type": "box", "pos": [0, 1.5, 24.5], "size": [50, 3, 1] },
+    { "id": "wall_south", "type": "box", "pos": [0, 1.5, -24.5], "size": [50, 3, 1] },
+    { "id": "wall_west", "type": "box", "pos": [-24.5, 1.5, 0], "size": [1, 3, 48] },
+    { "id": "wall_east", "type": "box", "pos": [24.5, 1.5, 0], "size": [1, 3, 48] },
+    { "id": "container_s1", "type": "box", "pos": [-12, 1.3, -17], "size": [6, 2.6, 3] },
+    { "id": "container_s2", "type": "box", "pos": [10, 1.3, -18], "size": [6, 2.6, 3] },
+    { "id": "container_m1", "type": "box", "pos": [-5, 1.3, -8], "size": [3, 2.6, 6] },
+    { "id": "container_m2", "type": "box", "pos": [5, 1.3, -8], "size": [3, 2.6, 6] },
+    { "id": "container_m3", "type": "box", "pos": [-16, 1.3, -4], "size": [6, 2.6, 3] },
+    { "id": "elevated_platform", "type": "box", "pos": [15, 0.8, -9], "size": [6, 1.6, 5] },
+    { "id": "platform_ramp", "type": "ramp", "pos": [15, 0.8, -4], "size": [3, 1.6, 5], "yaw": 180 },
+    { "id": "arena_gate_w", "type": "box", "pos": [-8.75, 1.3, 4], "size": [11.5, 2.6, 1] },
+    { "id": "arena_gate_e", "type": "box", "pos": [8.75, 1.3, 4], "size": [11.5, 2.6, 1] },
+    { "id": "arena_wall_w", "type": "box", "pos": [-14, 1.3, 13], "size": [1, 2.6, 19] },
+    { "id": "arena_wall_e", "type": "box", "pos": [14, 1.3, 13], "size": [1, 2.6, 19] },
+    { "id": "arena_wall_n", "type": "box", "pos": [0, 1.3, 22], "size": [29, 2.6, 1] },
+    { "id": "arena_cover_w", "type": "box", "pos": [-7, 1.3, 12], "size": [3, 2.6, 4] },
+    { "id": "arena_cover_e", "type": "box", "pos": [7, 1.3, 12], "size": [3, 2.6, 4] }
+  ],
+  "spawns": [
+    { "id": "player_start", "kind": "player", "pos": [0, 0, -20], "yaw": 0 },
+    { "id": "suitor_1", "kind": "enemy", "config": "ai-grunt", "archetype": "suitor_raccoon", "pos": [-9, 0, -9], "yaw": 90 },
+    { "id": "suitor_2", "kind": "enemy", "config": "ai-grunt", "archetype": "suitor_raccoon", "pos": [0, 0, -2], "yaw": 180 },
+    { "id": "gantry_cyclops", "kind": "enemy", "config": "ai-charger", "archetype": "gantry_cyclops", "pos": [0, 0, 12], "yaw": 180 },
+    { "id": "pickup_heart_1", "kind": "pickup", "archetype": "heart_crab", "pos": [15, 1.6, -9] },
+    { "id": "pickup_cap_1", "kind": "pickup", "archetype": "bottlecap", "pos": [-10, 0, -13] },
+    { "id": "pickup_muse_1", "kind": "pickup", "archetype": "muse_token", "pos": [-10, 0, 17] },
+    { "id": "gift_grapple", "kind": "pickup", "archetype": "gift_grapple", "pos": [0, 0, 16] }
+  ],
+  "hazards": [],
+  "triggers": [
+    { "id": "stealth_1", "shape": "box", "pos": [-9, 1.0, -8], "size": [4, 2, 4], "event": "stealth.cover" },
+    { "id": "stealth_2", "shape": "box", "pos": [9, 1.0, -3], "size": [4, 2, 4], "event": "stealth.cover" },
+    { "id": "exit_stage", "shape": "cylinder", "pos": [0, 0.5, 20], "radius": 2.5, "height": 2.5, "event": "level.exit", "once": true }
+  ],
+  "checkpoints": [
+    { "id": "cp_start", "pos": [0, 0, -20], "radius": 3, "respawn": "player_start" },
+    { "id": "cp_yard", "pos": [0, 0, 0], "radius": 3 }
+  ],
+  "arena": {
+    "shape": "box",
+    "min": [-14, 4],
+    "max": [14, 22],
+    "closed": true,
+    "seed": [0, 0, 12],
+    "gates": [{ "pos": [0, 0, 4], "radius": 3.5 }]
+  }
+}

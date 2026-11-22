@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "id": "l6b-back-river-maw",
+  "name": "Back River Whirlpool Maw",
+  "bounds": {
+    "min": [
+      -24,
+      -3,
+      -24
+    ],
+    "max": [
+      24,
+      10,
+      24
+    ]
+  },
+  "locomotion": {
+    "radius": 0.42,
+    "height": 1.55,
+    "stepHeight": 0.4,
+    "slopeLimitDeg": 50
+  },
+  "nav": {
+    "cellSize": 0.5
+  },
+  "pieces": [
+    {
+      "id": "river_floor",
+      "type": "box",
+      "pos": [
+        0,
+        -0.5,
+        0
+      ],
+      "size": [
+        46,
+        1,
+        46
+      ]
+    },
+    {
+      "id": "wall_00",
+      "type": "box",
+      "pos": [
+        19.5,
+        2,
+        0
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "wall_01",
+      "type": "box",
+      "pos": [
+        18.8356,
+        2,
+        5.047
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -105
+    },
+    {
+      "id": "wall_02",
+      "type": "box",
+      "pos": [
+        16.8875,
+        2,
+        9.75
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -120
+    },
+    {
+      "id": "wall_03",
+      "type": "box",
+      "pos": [
+        13.7886,
+        2,
+        13.7886
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -135
+    },
+    {
+      "id": "wall_04",
+      "type": "box",
+      "pos": [
+        9.75,
+        2,
+        16.8875
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -150
+    },
+    {
+      "id": "wall_05",
+      "type": "box",
+      "pos": [
+        5.047,
+        2,
+        18.8356
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -165
+    },
+    {
+      "id": "wall_06",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        19.5
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -180
+    },
+    {
+      "id": "wall_07",
+      "type": "box",
+      "pos": [
+        -5.047,
+        2,
+        18.8356
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -195
+    },
+    {
+      "id": "wall_08",
+      "type": "box",
+      "pos": [
+        -9.75,
+        2,
+        16.8875
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -210
+    },
+    {
+      "id": "wall_09",
+      "type": "box",
+      "pos": [
+        -13.7886,
+        2,
+        13.7886
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -225
+    },
+    {
+      "id": "wall_10",
+      "type": "box",
+      "pos": [
+        -16.8875,
+        2,
+        9.75
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -240
+    },
+    {
+      "id": "wall_11",
+      "type": "box",
+      "pos": [
+        -18.8356,
+        2,
+        5.047
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -255
+    },
+    {
+      "id": "wall_12",
+      "type": "box",
+      "pos": [
+        -19.5,
+        2,
+        0
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -270
+    },
+    {
+      "id": "wall_13",
+      "type": "box",
+      "pos": [
+        -18.8356,
+        2,
+        -5.047
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -285
+    },
+    {
+      "id": "wall_14",
+      "type": "box",
+      "pos": [
+        -16.8875,
+        2,
+        -9.75
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -300
+    },
+    {
+      "id": "wall_15",
+      "type": "box",
+      "pos": [
+        -13.7886,
+        2,
+        -13.7886
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -315
+    },
+    {
+      "id": "wall_16",
+      "type": "box",
+      "pos": [
+        -9.75,
+        2,
+        -16.8875
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -330
+    },
+    {
+      "id": "wall_17",
+      "type": "box",
+      "pos": [
+        -5.047,
+        2,
+        -18.8356
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -345
+    },
+    {
+      "id": "wall_18",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        -19.5
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -360
+    },
+    {
+      "id": "wall_19",
+      "type": "box",
+      "pos": [
+        5.047,
+        2,
+        -18.8356
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -375
+    },
+    {
+      "id": "wall_20",
+      "type": "box",
+      "pos": [
+        9.75,
+        2,
+        -16.8875
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -390
+    },
+    {
+      "id": "wall_21",
+      "type": "box",
+      "pos": [
+        13.7886,
+        2,
+        -13.7886
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -405
+    },
+    {
+      "id": "wall_22",
+      "type": "box",
+      "pos": [
+        16.8875,
+        2,
+        -9.75
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -420
+    },
+    {
+      "id": "wall_23",
+      "type": "box",
+      "pos": [
+        18.8356,
+        2,
+        -5.047
+      ],
+      "size": [
+        5.8,
+        4,
+        1.2
+      ],
+      "yaw": -435
+    },
+    {
+      "id": "pier_east",
+      "type": "box",
+      "pos": [
+        10.5,
+        0.8,
+        0
+      ],
+      "size": [
+        4,
+        1.6,
+        4
+      ]
+    },
+    {
+      "id": "ramp_east",
+      "type": "ramp",
+      "pos": [
+        6.5,
+        0.8,
+        0
+      ],
+      "size": [
+        2.8,
+        1.6,
+        4
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "pier_west",
+      "type": "box",
+      "pos": [
+        -10.5,
+        0.8,
+        0
+      ],
+      "size": [
+        4,
+        1.6,
+        4
+      ]
+    },
+    {
+      "id": "ramp_west",
+      "type": "ramp",
+      "pos": [
+        -6.5,
+        0.8,
+        0
+      ],
+      "size": [
+        2.8,
+        1.6,
+        4
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "pier_north",
+      "type": "box",
+      "pos": [
+        0,
+        0.8,
+        10.5
+      ],
+      "size": [
+        4,
+        1.6,
+        4
+      ]
+    },
+    {
+      "id": "ramp_north",
+      "type": "ramp",
+      "pos": [
+        0,
+        0.8,
+        6.5
+      ],
+      "size": [
+        2.8,
+        1.6,
+        4
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "pier_south",
+      "type": "box",
+      "pos": [
+        0,
+        0.8,
+        -10.5
+      ],
+      "size": [
+        4,
+        1.6,
+        4
+      ]
+    },
+    {
+      "id": "ramp_south",
+      "type": "ramp",
+      "pos": [
+        0,
+        0.8,
+        -6.5
+      ],
+      "size": [
+        2.8,
+        1.6,
+        4
+      ],
+      "yaw": 180
+    }
+  ],
+  "spawns": [
+    {
+      "id": "player_start",
+      "kind": "player",
+      "pos": [
+        0,
+        0,
+        -14
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "boss_whirlpool",
+      "kind": "boss",
+      "boss": "whirlpool-maw",
+      "pos": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "anchor_east",
+      "kind": "prop",
+      "archetype": "piling_anchor",
+      "pos": [
+        11.5,
+        1.6,
+        1
+      ]
+    },
+    {
+      "id": "anchor_west",
+      "kind": "prop",
+      "archetype": "piling_anchor",
+      "pos": [
+        -11.5,
+        1.6,
+        -1
+      ]
+    },
+    {
+      "id": "anchor_north",
+      "kind": "prop",
+      "archetype": "piling_anchor",
+      "pos": [
+        1,
+        1.6,
+        11.5
+      ]
+    },
+    {
+      "id": "anchor_south",
+      "kind": "prop",
+      "archetype": "piling_anchor",
+      "pos": [
+        -1,
+        1.6,
+        -11.5
+      ]
+    },
+    {
+      "id": "drum_bomb_1",
+      "kind": "pickup",
+      "item": "drum_bomb",
+      "pos": [
+        6,
+        0,
+        6
+      ]
+    },
+    {
+      "id": "drum_bomb_2",
+      "kind": "pickup",
+      "item": "drum_bomb",
+      "pos": [
+        -6,
+        0,
+        -6
+      ]
+    },
+    {
+      "id": "heart_crab_e",
+      "kind": "pickup",
+      "item": "heart_crab",
+      "pos": [
+        10.5,
+        1.6,
+        0
+      ]
+    },
+    {
+      "id": "heart_crab_w",
+      "kind": "pickup",
+      "item": "heart_crab",
+      "pos": [
+        -10.5,
+        1.6,
+        0
+      ]
+    },
+    {
+      "id": "muse_token",
+      "kind": "pickup",
+      "item": "muse_token",
+      "pos": [
+        0,
+        1.6,
+        10.5
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "river_vortex",
+      "kind": "vortex",
+      "ref": "whirl",
+      "shape": "cylinder",
+      "pos": [
+        0,
+        0,
+        0
+      ],
+      "radius": 17,
+      "height": 4
+    }
+  ],
+  "triggers": [
+    {
+      "id": "enter_maw",
+      "shape": "box",
+      "pos": [
+        0,
+        1,
+        -13.5
+      ],
+      "size": [
+        6,
+        3,
+        1
+      ],
+      "event": "arena.enter",
+      "once": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp_maw_entry",
+      "pos": [
+        0,
+        0,
+        -14
+      ],
+      "radius": 2.5,
+      "respawn": "player_start"
+    }
+  ],
+  "arena": {
+    "shape": "circle",
+    "center": [
+      0,
+      0
+    ],
+    "radius": 20,
+    "boss": "boss_whirlpool",
+    "closed": true,
+    "hazards": [
+      "river_vortex"
+    ]
+  }
+}

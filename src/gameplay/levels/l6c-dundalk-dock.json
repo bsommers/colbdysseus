@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "id": "l6c-dundalk-dock",
+  "name": "Dundalk Home Dock (Epilogue)",
+  "bounds": {
+    "min": [
+      -22,
+      -2,
+      -22
+    ],
+    "max": [
+      22,
+      10,
+      22
+    ]
+  },
+  "locomotion": {
+    "radius": 0.42,
+    "height": 1.55,
+    "stepHeight": 0.4,
+    "slopeLimitDeg": 50
+  },
+  "nav": {
+    "cellSize": 0.5
+  },
+  "pieces": [
+    {
+      "id": "dock_plaza",
+      "type": "box",
+      "pos": [
+        0,
+        -0.5,
+        0
+      ],
+      "size": [
+        42,
+        1,
+        42
+      ]
+    },
+    {
+      "id": "wall_n",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        18.5
+      ],
+      "size": [
+        38,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "wall_s",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        -18.5
+      ],
+      "size": [
+        38,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "wall_e",
+      "type": "box",
+      "pos": [
+        18.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        38
+      ]
+    },
+    {
+      "id": "wall_w",
+      "type": "box",
+      "pos": [
+        -18.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        38
+      ]
+    },
+    {
+      "id": "pier_boardwalk",
+      "type": "box",
+      "pos": [
+        0,
+        -0.1,
+        -4
+      ],
+      "size": [
+        10,
+        0.2,
+        24
+      ]
+    },
+    {
+      "id": "rowhouse_nw",
+      "type": "box",
+      "pos": [
+        -11.5,
+        2.5,
+        17
+      ],
+      "size": [
+        11,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "rowhouse_ne",
+      "type": "box",
+      "pos": [
+        11.5,
+        2.5,
+        17
+      ],
+      "size": [
+        11,
+        5,
+        2
+      ]
+    },
+    {
+      "id": "bunting_post_sw",
+      "type": "box",
+      "pos": [
+        -6,
+        1.5,
+        -10
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "bunting_post_se",
+      "type": "box",
+      "pos": [
+        6,
+        1.5,
+        -10
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "bunting_post_mw",
+      "type": "box",
+      "pos": [
+        -6,
+        1.5,
+        0
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "bunting_post_me",
+      "type": "box",
+      "pos": [
+        6,
+        1.5,
+        0
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "bunting_post_nw",
+      "type": "box",
+      "pos": [
+        -6,
+        1.5,
+        10
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "bunting_post_ne",
+      "type": "box",
+      "pos": [
+        6,
+        1.5,
+        10
+      ],
+      "size": [
+        0.5,
+        3,
+        0.5
+      ]
+    },
+    {
+      "id": "rescue_podium",
+      "type": "box",
+      "pos": [
+        0,
+        0.45,
+        14
+      ],
+      "size": [
+        6,
+        0.9,
+        4
+      ]
+    },
+    {
+      "id": "podium_ramp",
+      "type": "ramp",
+      "pos": [
+        0,
+        0.45,
+        10.5
+      ],
+      "size": [
+        3.2,
+        0.9,
+        3
+      ],
+      "yaw": 0
+    }
+  ],
+  "spawns": [
+    {
+      "id": "player_start",
+      "kind": "player",
+      "pos": [
+        0,
+        0,
+        -16
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "suitor_gull_1",
+      "kind": "enemy",
+      "config": "ai-charger",
+      "archetype": "suitor_gull",
+      "pos": [
+        -4,
+        0,
+        -5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "suitor_gull_2",
+      "kind": "enemy",
+      "config": "ai-charger",
+      "archetype": "suitor_gull",
+      "pos": [
+        4,
+        0,
+        -5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "suitor_raccoon_1",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "suitor_raccoon",
+      "pos": [
+        -3.5,
+        0,
+        4
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "suitor_raccoon_2",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "suitor_raccoon",
+      "pos": [
+        3.5,
+        0,
+        4
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "pete_final",
+      "kind": "enemy",
+      "config": "ai-pete",
+      "archetype": "pete",
+      "pos": [
+        0,
+        0,
+        8
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "melanie_rescue",
+      "kind": "npc",
+      "archetype": "melanie",
+      "pos": [
+        0,
+        0.9,
+        14
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "kujo_home",
+      "kind": "npc",
+      "archetype": "kujo",
+      "pos": [
+        -3,
+        0,
+        -14
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "tripper_home",
+      "kind": "npc",
+      "archetype": "tripper",
+      "pos": [
+        3,
+        0,
+        -14
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "heart_crab",
+      "kind": "pickup",
+      "item": "heart_crab",
+      "pos": [
+        -9,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "bottlecap",
+      "kind": "pickup",
+      "item": "bottlecap",
+      "pos": [
+        9,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "muse_token",
+      "kind": "pickup",
+      "item": "muse_token",
+      "pos": [
+        1.8,
+        0.9,
+        14
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "id": "melanie_rescue_zone",
+      "shape": "sphere",
+      "pos": [
+        0,
+        1.4,
+        14
+      ],
+      "radius": 2.8,
+      "event": "rescue.melanie",
+      "once": true
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp_dundalk_dock",
+      "pos": [
+        0,
+        0,
+        -16
+      ],
+      "radius": 2.5,
+      "respawn": "player_start"
+    }
+  ],
+  "arena": {
+    "shape": "box",
+    "min": [
+      -19,
+      -19
+    ],
+    "max": [
+      19,
+      19
+    ],
+    "closed": true,
+    "seed": [
+      0,
+      0,
+      0
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "id": "l1-happy-hour",
+  "name": "Happy Hour Shores — Fells Point / Inner Harbor",
+  "bounds": { "min": [-24, -2, -24], "max": [24, 10, 24] },
+  "nav": { "cellSize": 0.5 },
+  "locomotion": { "radius": 0.42, "height": 1.55, "stepHeight": 0.4, "slopeLimitDeg": 50 },
+  "pieces": [
+    { "id": "dock_floor", "type": "box", "pos": [0, -0.5, 0], "size": [46, 1, 46] },
+    { "id": "rail_north", "type": "box", "pos": [0, 1.0, 22.5], "size": [46, 2, 1] },
+    { "id": "rail_south", "type": "box", "pos": [0, 1.0, -22.5], "size": [46, 2, 1] },
+    { "id": "rail_west", "type": "box", "pos": [-22.5, 1.0, 0], "size": [1, 2, 44] },
+    { "id": "rail_east", "type": "box", "pos": [22.5, 1.0, 0], "size": [1, 2, 44] },
+    { "id": "pub_deck", "type": "box", "pos": [-15, 0.6, -6], "size": [8, 1.2, 8] },
+    { "id": "pub_ramp", "type": "ramp", "pos": [-9, 0.6, -6], "size": [3, 1.2, 4], "yaw": -90 },
+    { "id": "bar_facade", "type": "box", "pos": [-18.5, 2.2, -6], "size": [1.5, 3.2, 7.5] },
+    { "id": "crate_1", "type": "box", "pos": [8, 0.6, -12], "size": [2, 1.2, 2] },
+    { "id": "crate_2", "type": "box", "pos": [10.5, 0.5, -11.5], "size": [1.5, 1.0, 1.5] },
+    { "id": "crate_3", "type": "box", "pos": [-7, 0.5, -13], "size": [1.8, 1.0, 1.8] },
+    { "id": "crate_4", "type": "box", "pos": [8, 0.6, -2], "size": [2, 1.2, 2] },
+    { "id": "crate_5", "type": "box", "pos": [-6, 0.6, 12], "size": [2, 1.2, 2] },
+    { "id": "crate_6", "type": "box", "pos": [6, 0.6, 14], "size": [2, 1.2, 2] },
+    { "id": "arena_wall_sw", "type": "box", "pos": [-7.75, 1.25, 4], "size": [9.5, 2.5, 1] },
+    { "id": "arena_wall_se", "type": "box", "pos": [7.75, 1.25, 4], "size": [9.5, 2.5, 1] },
+    { "id": "arena_wall_w", "type": "box", "pos": [-12, 1.25, 12.5], "size": [1, 2.5, 18] },
+    { "id": "arena_wall_e", "type": "box", "pos": [12, 1.25, 12.5], "size": [1, 2.5, 18] },
+    { "id": "arena_wall_n", "type": "box", "pos": [0, 1.25, 21], "size": [25, 2.5, 1] }
+  ],
+  "spawns": [
+    { "id": "player_start", "kind": "player", "pos": [0, 0, -17], "yaw": 0 },
+    { "id": "ally_kujo", "kind": "npc", "archetype": "kujo", "pos": [-3, 0, -15], "yaw": 15 },
+    { "id": "lotus_1", "kind": "enemy", "config": "ai-grunt", "archetype": "lotus_patron", "pos": [4, 0, -8], "yaw": 180 },
+    { "id": "lotus_2", "kind": "enemy", "config": "ai-grunt", "archetype": "lotus_patron", "pos": [-14, 1.2, -6], "yaw": 90 },
+    { "id": "lotus_3", "kind": "enemy", "config": "ai-grunt", "archetype": "lotus_patron", "pos": [0, 0, -1], "yaw": 180 },
+    { "id": "pete_ambush", "kind": "enemy", "config": "ai-pete", "archetype": "pete", "pos": [0, 0, 11], "yaw": 180 },
+    { "id": "pickup_heart_1", "kind": "pickup", "archetype": "heart_crab", "pos": [-13, 1.2, -3.5] },
+    { "id": "pickup_cap_1", "kind": "pickup", "archetype": "bottlecap", "pos": [6, 0, -9] },
+    { "id": "pickup_muse_1", "kind": "pickup", "archetype": "muse_token", "pos": [8, 0, 10] },
+    { "id": "skiff_dock", "kind": "prop", "archetype": "skiff", "pos": [0, 0, 19], "yaw": 0 }
+  ],
+  "hazards": [
+    { "id": "fog_1", "kind": "gas", "tag": "memory_fog", "shape": "cylinder", "pos": [4, 0, -7], "radius": 3.5, "height": 2.5, "dps": 0 },
+    { "id": "fog_2", "kind": "gas", "tag": "memory_fog", "shape": "cylinder", "pos": [-4, 0, 0], "radius": 3.2, "height": 2.5, "dps": 0 }
+  ],
+  "triggers": [
+    { "id": "intro_harbor", "shape": "cylinder", "pos": [0, 0.5, -14], "radius": 4, "height": 2, "event": "level.intro", "once": true },
+    { "id": "pete_ambush_trigger", "shape": "box", "pos": [0, 1, 7], "size": [8, 2, 3], "event": "arena.enter", "once": true },
+    { "id": "exit_stage", "shape": "cylinder", "pos": [0, 0.5, 18.5], "radius": 2.5, "height": 2.5, "event": "level.exit", "once": true }
+  ],
+  "checkpoints": [
+    { "id": "cp_start", "pos": [0, 0, -17], "radius": 3, "respawn": "player_start" }
+  ],
+  "arena": {
+    "shape": "box",
+    "min": [-12, 4],
+    "max": [12, 21],
+    "closed": true,
+    "seed": [0, 0, 12],
+    "gates": [{ "pos": [0, 0, 4], "radius": 3.5 }]
+  }
+}

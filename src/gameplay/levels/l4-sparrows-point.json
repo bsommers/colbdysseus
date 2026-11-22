@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "id": "l4-sparrows-point",
+  "name": "Sparrows Point Forge — Circe's Island",
+  "bounds": { "min": [-25, -2, -25], "max": [25, 12, 25] },
+  "nav": { "cellSize": 0.5 },
+  "locomotion": { "radius": 0.42, "height": 1.55, "stepHeight": 0.4, "slopeLimitDeg": 50 },
+  "pieces": [
+    { "id": "forge_floor", "type": "box", "pos": [0, -0.5, 0], "size": [48, 1, 48] },
+    { "id": "wall_north", "type": "box", "pos": [0, 1.5, 23.5], "size": [48, 3, 1] },
+    { "id": "wall_south", "type": "box", "pos": [0, 1.5, -23.5], "size": [48, 3, 1] },
+    { "id": "wall_west", "type": "box", "pos": [-23.5, 1.5, 0], "size": [1, 3, 46] },
+    { "id": "wall_east", "type": "box", "pos": [23.5, 1.5, 0], "size": [1, 3, 46] },
+    { "id": "furnace_w1", "type": "box", "pos": [-13, 2.5, -10], "size": [5, 5, 5] },
+    { "id": "furnace_e1", "type": "box", "pos": [13, 2.5, -14], "size": [5, 5, 5] },
+    { "id": "ingot_stack_1", "type": "box", "pos": [-4, 0.8, -12], "size": [2.5, 1.6, 2.5] },
+    { "id": "ingot_stack_2", "type": "box", "pos": [5, 0.8, -5], "size": [2.5, 1.6, 2.5] },
+    { "id": "catwalk_platform", "type": "box", "pos": [14.5, 0.8, -1], "size": [7, 1.6, 6] },
+    { "id": "catwalk_ramp", "type": "ramp", "pos": [14.5, 0.8, -6.5], "size": [3, 1.6, 5], "yaw": 0 },
+    { "id": "arena_gate_w", "type": "box", "pos": [-8.25, 1.5, 4], "size": [10.5, 3, 1] },
+    { "id": "arena_gate_e", "type": "box", "pos": [8.25, 1.5, 4], "size": [10.5, 3, 1] },
+    { "id": "arena_wall_w", "type": "box", "pos": [-13, 1.5, 12.5], "size": [1, 3, 18] },
+    { "id": "arena_wall_e", "type": "box", "pos": [13, 1.5, 12.5], "size": [1, 3, 18] },
+    { "id": "arena_wall_n", "type": "box", "pos": [0, 1.5, 21], "size": [27, 3, 1] },
+    { "id": "forge_anvil_w", "type": "box", "pos": [-7, 1.0, 12], "size": [2.5, 2.0, 2.5] },
+    { "id": "forge_anvil_e", "type": "box", "pos": [7, 1.0, 12], "size": [2.5, 2.0, 2.5] }
+  ],
+  "spawns": [
+    { "id": "player_start", "kind": "player", "pos": [0, 0, -19], "yaw": 0 },
+    { "id": "kujo_cursed", "kind": "npc", "archetype": "kujo", "pos": [-6, 0, 2], "yaw": 45 },
+    { "id": "shrine_1", "kind": "npc", "archetype": "crab_shrine", "pos": [-11, 0, -2], "yaw": 90 },
+    { "id": "shrine_2", "kind": "npc", "archetype": "crab_shrine", "pos": [14.5, 1.6, -1], "yaw": 180 },
+    { "id": "suitor_1", "kind": "enemy", "config": "ai-grunt", "archetype": "suitor_raccoon", "pos": [-5, 0, -6], "yaw": 180 },
+    { "id": "suitor_2", "kind": "enemy", "config": "ai-grunt", "archetype": "suitor_raccoon", "pos": [4, 0, -1], "yaw": 180 },
+    { "id": "forge_sorceress", "kind": "enemy", "config": "ai-ranged", "archetype": "forge_sorceress", "pos": [0, 0, 12], "yaw": 180 },
+    { "id": "gift_moly", "kind": "pickup", "archetype": "gift_moly", "pos": [0, 0, 16] },
+    { "id": "pickup_heart_1", "kind": "pickup", "archetype": "heart_crab", "pos": [14.5, 1.6, 0.5] },
+    { "id": "pickup_cap_1", "kind": "pickup", "archetype": "bottlecap", "pos": [-8, 0, -14] },
+    { "id": "pickup_muse_1", "kind": "pickup", "archetype": "muse_token", "pos": [-9, 0, 16] }
+  ],
+  "hazards": [
+    { "id": "slag_pool_1", "kind": "lava", "tag": "slag", "shape": "cylinder", "pos": [-7, 0, -1], "radius": 2.5, "height": 0.6, "dps": 6 },
+    { "id": "slag_pool_2", "kind": "lava", "tag": "slag", "shape": "cylinder", "pos": [6, 0, 8], "radius": 2.2, "height": 0.6, "dps": 6 }
+  ],
+  "triggers": [
+    { "id": "shrine_1_interact", "shape": "cylinder", "pos": [-11, 0.5, -2], "radius": 2.5, "height": 2.5, "event": "shrine.restore", "once": true },
+    { "id": "arena_enter", "shape": "box", "pos": [0, 1, 6.5], "size": [8, 2, 3], "event": "arena.enter", "once": true },
+    { "id": "exit_stage", "shape": "cylinder", "pos": [0, 0.5, 19], "radius": 2.5, "height": 2.5, "event": "level.exit", "once": true }
+  ],
+  "checkpoints": [
+    { "id": "cp_start", "pos": [0, 0, -19], "radius": 3, "respawn": "player_start" },
+    { "id": "cp_forge_gate", "pos": [0, 0, 1], "radius": 3 }
+  ],
+  "arena": {
+    "shape": "box",
+    "min": [-13, 4],
+    "max": [13, 21],
+    "closed": true,
+    "seed": [0, 0, 12],
+    "gates": [{ "pos": [0, 0, 4], "radius": 3.5 }]
+  }
+}

@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "id": "l5-bear-creek-marsh",
+  "name": "Bear Creek Marsh (Nekyia)",
+  "bounds": {
+    "min": [
+      -24,
+      -3,
+      -24
+    ],
+    "max": [
+      24,
+      10,
+      24
+    ]
+  },
+  "locomotion": {
+    "radius": 0.42,
+    "height": 1.55,
+    "stepHeight": 0.4,
+    "slopeLimitDeg": 50
+  },
+  "nav": {
+    "cellSize": 0.5
+  },
+  "pieces": [
+    {
+      "id": "marsh_bed",
+      "type": "box",
+      "pos": [
+        0,
+        -0.8,
+        0
+      ],
+      "size": [
+        46,
+        1,
+        46
+      ]
+    },
+    {
+      "id": "wall_n",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        22.5
+      ],
+      "size": [
+        46,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "wall_s",
+      "type": "box",
+      "pos": [
+        0,
+        2,
+        -22.5
+      ],
+      "size": [
+        46,
+        4,
+        1
+      ]
+    },
+    {
+      "id": "wall_e",
+      "type": "box",
+      "pos": [
+        22.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        46
+      ]
+    },
+    {
+      "id": "wall_w",
+      "type": "box",
+      "pos": [
+        -22.5,
+        2,
+        0
+      ],
+      "size": [
+        1,
+        4,
+        46
+      ]
+    },
+    {
+      "id": "south_dock",
+      "type": "box",
+      "pos": [
+        0,
+        -0.15,
+        -17
+      ],
+      "size": [
+        8,
+        0.3,
+        6
+      ]
+    },
+    {
+      "id": "causeway_south",
+      "type": "box",
+      "pos": [
+        0,
+        -0.15,
+        -11.5
+      ],
+      "size": [
+        4.5,
+        0.3,
+        6
+      ]
+    },
+    {
+      "id": "island_center",
+      "type": "box",
+      "pos": [
+        0,
+        -0.15,
+        -4
+      ],
+      "size": [
+        10,
+        0.3,
+        10
+      ]
+    },
+    {
+      "id": "causeway_west",
+      "type": "box",
+      "pos": [
+        -6.5,
+        -0.15,
+        -2
+      ],
+      "size": [
+        5,
+        0.3,
+        4.5
+      ]
+    },
+    {
+      "id": "island_west",
+      "type": "box",
+      "pos": [
+        -11,
+        -0.15,
+        -1
+      ],
+      "size": [
+        7,
+        0.3,
+        8
+      ]
+    },
+    {
+      "id": "watch_dock",
+      "type": "box",
+      "pos": [
+        -12,
+        0.6,
+        5.5
+      ],
+      "size": [
+        5,
+        1.2,
+        4
+      ]
+    },
+    {
+      "id": "watch_ramp",
+      "type": "ramp",
+      "pos": [
+        -12,
+        0.6,
+        2
+      ],
+      "size": [
+        3,
+        1.2,
+        3
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "causeway_east",
+      "type": "box",
+      "pos": [
+        6.5,
+        -0.15,
+        0
+      ],
+      "size": [
+        5,
+        0.3,
+        4.5
+      ]
+    },
+    {
+      "id": "island_east",
+      "type": "box",
+      "pos": [
+        11,
+        -0.15,
+        2
+      ],
+      "size": [
+        7,
+        0.3,
+        8
+      ]
+    },
+    {
+      "id": "cypress_hummock",
+      "type": "heightmap",
+      "pos": [
+        7,
+        0,
+        -2
+      ],
+      "cellSize": 2,
+      "heights": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0.45,
+          0.7,
+          0.45,
+          0
+        ],
+        [
+          0,
+          0.7,
+          1.1,
+          0.7,
+          0
+        ],
+        [
+          0,
+          0.45,
+          0.7,
+          0.45,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "causeway_north",
+      "type": "box",
+      "pos": [
+        0,
+        -0.15,
+        5.5
+      ],
+      "size": [
+        4.5,
+        0.3,
+        10
+      ]
+    },
+    {
+      "id": "oracle_dock",
+      "type": "box",
+      "pos": [
+        0,
+        -0.15,
+        15
+      ],
+      "size": [
+        12,
+        0.3,
+        10
+      ]
+    }
+  ],
+  "spawns": [
+    {
+      "id": "player_start",
+      "kind": "player",
+      "pos": [
+        0,
+        0,
+        -18
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "marsh_ghost_1",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "marsh_ghost",
+      "pos": [
+        -10.5,
+        0,
+        -3
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "marsh_ghost_2",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "marsh_ghost",
+      "pos": [
+        10.5,
+        0,
+        0
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "marsh_ghost_3",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "marsh_ghost",
+      "pos": [
+        -2.5,
+        0,
+        6
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "marsh_ghost_4",
+      "kind": "enemy",
+      "config": "ai-grunt",
+      "archetype": "marsh_ghost",
+      "pos": [
+        3.5,
+        0,
+        -5
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "harbor_oracle",
+      "kind": "npc",
+      "archetype": "oracle",
+      "pos": [
+        0,
+        0,
+        14
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "gift_map_home",
+      "kind": "pickup",
+      "item": "gift_map_home",
+      "pos": [
+        0,
+        0,
+        16
+      ]
+    },
+    {
+      "id": "heart_crab",
+      "kind": "pickup",
+      "item": "heart_crab",
+      "pos": [
+        11,
+        1.1,
+        2
+      ]
+    },
+    {
+      "id": "bottlecap_1",
+      "kind": "pickup",
+      "item": "bottlecap",
+      "pos": [
+        -3,
+        0,
+        -4
+      ]
+    },
+    {
+      "id": "bottlecap_2",
+      "kind": "pickup",
+      "item": "bottlecap",
+      "pos": [
+        3.5,
+        0,
+        13
+      ]
+    },
+    {
+      "id": "muse_token",
+      "kind": "pickup",
+      "item": "muse_token",
+      "pos": [
+        -12,
+        1.2,
+        5.5
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "marsh_fog_west",
+      "kind": "gas",
+      "tag": "marsh_fog",
+      "dps": 0,
+      "shape": "cylinder",
+      "pos": [
+        -7,
+        0.5,
+        -2
+      ],
+      "radius": 5.5,
+      "height": 3
+    },
+    {
+      "id": "marsh_fog_east",
+      "kind": "gas",
+      "tag": "marsh_fog",
+      "dps": 0,
+      "shape": "cylinder",
+      "pos": [
+        7,
+        0.5,
+        4
+      ],
+      "radius": 5.5,
+      "height": 3
+    }
+  ],
+  "triggers": [
+    {
+      "id": "oracle_talk",
+      "shape": "sphere",
+      "pos": [
+        0,
+        1,
+        14
+      ],
+      "radius": 3.2,
+      "event": "oracle.consult",
+      "once": true
+    },
+    {
+      "id": "exit_stage",
+      "shape": "box",
+      "pos": [
+        0,
+        0.5,
+        19
+      ],
+      "size": [
+        4,
+        2,
+        2
+      ],
+      "event": "stage.exit"
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cp_marsh_start",
+      "pos": [
+        0,
+        0,
+        -16
+      ],
+      "radius": 2.5,
+      "respawn": "player_start"
+    },
+    {
+      "id": "cp_oracle_dock",
+      "pos": [
+        0,
+        0,
+        11
+      ],
+      "radius": 2.5,
+      "respawn": "player_start"
+    }
+  ]
+}
