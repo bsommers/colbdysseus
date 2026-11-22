@@ -1,0 +1,33 @@
+{
+  "id": "vfx-flare",
+  "name": "Digester Gas Flare",
+  "kind": "fire",
+  "seed": 31,
+  "field": {
+    "kind": "flow",
+    "flow": [0, 0, 0],
+    "dps": 8,
+    "area": { "shape": "cylinder", "center": [0, 0, 0], "radius": 1.4, "height": 4 }
+  },
+  "emitters": [
+    {
+      "id": "flare_jet",
+      "rate": 65,
+      "lifetime": [0.6, 1.2],
+      "maxParticles": 160,
+      "shape": { "type": "disc", "radius": 0.55 },
+      "direction": [0, 1, 0],
+      "spread": 14,
+      "speed": [1.8, 3.6],
+      "gravity": [0, 2.0, 0],
+      "drag": 0.6,
+      "size": { "start": 0.55, "end": 0.08 },
+      "blend": "add",
+      "color": [
+        { "t": 0, "c": "#fef08a", "a": 0.7 },
+        { "t": 0.4, "c": "#fb923c", "a": 0.55 },
+        { "t": 1, "c": "#991b1b", "a": 0 }
+      ]
+    }
+  ]
+}

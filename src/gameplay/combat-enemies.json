@@ -1,0 +1,337 @@
+{
+  "lotus_patron": {
+    "id": "lotus_patron",
+    "team": "enemies",
+    "maxHp": 42,
+    "maxPoise": 18,
+    "staggerFrames": 44,
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.35, 0], "r": 0.42 }, "mult": 1.0 }
+    ],
+    "actions": { "swing": "swing" },
+    "moves": {
+      "swing": {
+        "startup": 18,
+        "active": 4,
+        "recovery": 24,
+        "damage": 9,
+        "hitstun": 14,
+        "blockstun": 9,
+        "hitstop": 4,
+        "poiseDamage": 10,
+        "knockback": [0, 0, 2.2],
+        "hitboxes": [
+          { "id": "mug", "offset": [0, 0.9, 0.95], "shape": { "type": "sphere", "r": 0.55 } }
+        ]
+      }
+    }
+  },
+  "gantry_cyclops": {
+    "id": "gantry_cyclops",
+    "team": "enemies",
+    "maxHp": 120,
+    "maxPoise": 46,
+    "staggerFrames": 60,
+    "resist": { "physical": 0.1 },
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.4, 0], "b": [0, 2.0, 0], "r": 0.65 }, "mult": 1.0 },
+      { "id": "lens_eye", "shape": { "type": "sphere", "r": 0.35 }, "offset": [0, 1.8, 0.45], "mult": 1.8, "weak": true }
+    ],
+    "actions": { "crane_slam": "crane_slam", "charge_boom": "charge_boom" },
+    "moves": {
+      "crane_slam": {
+        "startup": 22,
+        "active": 5,
+        "recovery": 26,
+        "damage": 18,
+        "hitstun": 20,
+        "blockstun": 14,
+        "hitstop": 6,
+        "poiseDamage": 24,
+        "guardBreak": true,
+        "knockback": [0, 0, 4.8],
+        "hitboxes": [
+          { "id": "hook", "offset": [0, 0.85, 1.25], "shape": { "type": "box", "h": [0.7, 0.7, 0.7] } }
+        ]
+      },
+      "charge_boom": {
+        "startup": 24,
+        "active": 6,
+        "recovery": 28,
+        "damage": 16,
+        "hitstun": 18,
+        "blockstun": 12,
+        "hitstop": 5,
+        "poiseDamage": 22,
+        "knockback": [0, 0, 5.2],
+        "motion": [{ "from": 24, "to": 30, "vel": [0, 0, 5.5] }],
+        "hitboxes": [
+          { "id": "frame", "offset": [0, 1.0, 1.0], "shape": { "type": "sphere", "r": 0.75 } }
+        ]
+      }
+    }
+  },
+  "siren_tower": {
+    "id": "siren_tower",
+    "team": "enemies",
+    "maxHp": 56,
+    "maxPoise": 26,
+    "staggerFrames": 48,
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.65, 0], "r": 0.45 }, "mult": 1.0 }
+    ],
+    "actions": { "sing_pulse": "sing_pulse" },
+    "moves": {
+      "sing_pulse": {
+        "startup": 24,
+        "active": 2,
+        "recovery": 28,
+        "damage": 0,
+        "statusOnly": true,
+        "spawns": [
+          {
+            "frame": 25,
+            "offset": [0, 1.2, 0.5],
+            "projectile": {
+              "kind": "straight",
+              "dir": [0, 0, 1],
+              "speed": 9.5,
+              "radius": 0.35,
+              "life": 110,
+              "hit": {
+                "damage": 11,
+                "damageType": "physical",
+                "hitstun": 14,
+                "blockstun": 8,
+                "hitstop": 3,
+                "poiseDamage": 10,
+                "knockback": [0, 0, 2.5],
+                "status": [{ "id": "slow", "chance": 1, "duration": 90 }]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "forge_sorceress": {
+    "id": "forge_sorceress",
+    "team": "enemies",
+    "maxHp": 110,
+    "maxPoise": 38,
+    "staggerFrames": 54,
+    "resist": { "fire": 0.5 },
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.5, 0], "r": 0.45 }, "mult": 1.0 }
+    ],
+    "actions": { "staff_sweep": "staff_sweep", "slag_orb": "slag_orb" },
+    "moves": {
+      "staff_sweep": {
+        "startup": 16,
+        "active": 4,
+        "recovery": 20,
+        "damage": 14,
+        "damageType": "fire",
+        "hitstun": 16,
+        "blockstun": 10,
+        "hitstop": 5,
+        "poiseDamage": 16,
+        "knockback": [0, 0, 3.2],
+        "hitboxes": [
+          { "id": "staff", "offset": [0, 0.9, 1.1], "shape": { "type": "sphere", "r": 0.65 } }
+        ]
+      },
+      "slag_orb": {
+        "startup": 22,
+        "active": 1,
+        "recovery": 28,
+        "damage": 0,
+        "statusOnly": true,
+        "spawns": [
+          {
+            "frame": 23,
+            "offset": [0, 1.25, 0.6],
+            "projectile": {
+              "kind": "arc",
+              "dir": [0, 0.25, 1],
+              "speed": 10,
+              "radius": 0.3,
+              "life": 100,
+              "gravity": 9.5,
+              "hit": {
+                "damage": 13,
+                "damageType": "fire",
+                "hitstun": 14,
+                "blockstun": 8,
+                "hitstop": 4,
+                "poiseDamage": 12,
+                "knockback": [0, 0, 2.5],
+                "status": [{ "id": "burn", "chance": 1, "duration": 120 }]
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "marsh_ghost": {
+    "id": "marsh_ghost",
+    "team": "enemies",
+    "maxHp": 46,
+    "maxPoise": 20,
+    "staggerFrames": 46,
+    "resist": { "water": 0.5 },
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.4, 0], "b": [0, 1.4, 0], "r": 0.42 }, "mult": 1.0 }
+    ],
+    "actions": { "wail_swipe": "wail_swipe" },
+    "moves": {
+      "wail_swipe": {
+        "startup": 15,
+        "active": 4,
+        "recovery": 20,
+        "damage": 12,
+        "damageType": "toxic",
+        "hitstun": 14,
+        "blockstun": 9,
+        "hitstop": 4,
+        "poiseDamage": 14,
+        "knockback": [0, 0, 2.6],
+        "hitboxes": [
+          { "id": "claw", "offset": [0, 0.9, 1.0], "shape": { "type": "sphere", "r": 0.58 } }
+        ]
+      }
+    }
+  },
+  "suitor_gull": {
+    "id": "suitor_gull",
+    "team": "enemies",
+    "maxHp": 48,
+    "maxPoise": 22,
+    "staggerFrames": 44,
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.35, 0], "r": 0.4 }, "mult": 1.0 }
+    ],
+    "actions": { "peck": "peck", "swoop": "swoop" },
+    "moves": {
+      "peck": {
+        "startup": 14,
+        "active": 4,
+        "recovery": 18,
+        "damage": 11,
+        "hitstun": 14,
+        "blockstun": 9,
+        "hitstop": 4,
+        "poiseDamage": 12,
+        "knockback": [0, 0, 2.6],
+        "hitboxes": [
+          { "id": "beak", "offset": [0, 0.9, 0.95], "shape": { "type": "sphere", "r": 0.55 } }
+        ]
+      },
+      "swoop": {
+        "startup": 18,
+        "active": 5,
+        "recovery": 22,
+        "damage": 14,
+        "hitstun": 16,
+        "blockstun": 10,
+        "hitstop": 5,
+        "poiseDamage": 16,
+        "knockback": [0, 0, 3.8],
+        "motion": [{ "from": 18, "to": 23, "vel": [0, 0, 5.2] }],
+        "hitboxes": [
+          { "id": "wing", "offset": [0, 0.9, 0.85], "shape": { "type": "sphere", "r": 0.62 } }
+        ]
+      }
+    }
+  },
+  "suitor_raccoon": {
+    "id": "suitor_raccoon",
+    "team": "enemies",
+    "maxHp": 58,
+    "maxPoise": 28,
+    "staggerFrames": 48,
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.35, 0], "r": 0.44 }, "mult": 1.0 }
+    ],
+    "actions": { "swipe": "swipe" },
+    "moves": {
+      "swipe": {
+        "startup": 15,
+        "active": 4,
+        "recovery": 20,
+        "damage": 13,
+        "hitstun": 16,
+        "blockstun": 10,
+        "hitstop": 4,
+        "poiseDamage": 16,
+        "knockback": [0, 0, 3.0],
+        "hitboxes": [
+          { "id": "trash_lid", "offset": [0, 0.9, 1.0], "shape": { "type": "sphere", "r": 0.6 } }
+        ]
+      }
+    }
+  },
+  "pete": {
+    "id": "pete",
+    "team": "enemies",
+    "maxHp": 135,
+    "maxPoise": 48,
+    "staggerFrames": 55,
+    "resist": { "toxic": 0.8 },
+    "hurtboxes": [
+      { "id": "body", "shape": { "type": "capsule", "a": [0, 0.35, 0], "b": [0, 1.55, 0], "r": 0.48 }, "mult": 1.0 },
+      { "id": "crown", "shape": { "type": "sphere", "r": 0.25 }, "offset": [0, 1.65, 0], "mult": 1.5, "weak": true }
+    ],
+    "block": { "arc": 100, "parryWindow": 0, "chip": 0.25, "poiseMult": 0.6 },
+    "actions": { "boxing_combo": "boxing_combo", "gloop_toss": "gloop_toss" },
+    "moves": {
+      "boxing_combo": {
+        "startup": 16,
+        "active": 5,
+        "recovery": 22,
+        "damage": 16,
+        "hitstun": 18,
+        "blockstun": 12,
+        "hitstop": 5,
+        "poiseDamage": 22,
+        "knockback": [0, 0, 4.2],
+        "motion": [{ "from": 15, "to": 20, "vel": [0, 0, 3.8] }],
+        "hitboxes": [
+          { "id": "rat_fist", "offset": [0, 1.0, 1.05], "shape": { "type": "sphere", "r": 0.65 } }
+        ]
+      },
+      "gloop_toss": {
+        "startup": 22,
+        "active": 1,
+        "recovery": 26,
+        "damage": 0,
+        "statusOnly": true,
+        "spawns": [
+          {
+            "frame": 23,
+            "offset": [0, 1.25, 0.6],
+            "projectile": {
+              "kind": "arc",
+              "dir": [0, 0.28, 1],
+              "speed": 10,
+              "radius": 0.28,
+              "life": 95,
+              "gravity": 10,
+              "hit": {
+                "damage": 11,
+                "damageType": "toxic",
+                "hitstun": 14,
+                "blockstun": 8,
+                "hitstop": 3,
+                "poiseDamage": 10,
+                "knockback": [0, 0, 2.2],
+                "status": [{ "id": "slow", "chance": 1, "duration": 120 }]
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

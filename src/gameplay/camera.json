@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "follow": {
+    "distance": 6.2,
+    "minDistance": 0.9,
+    "height": 1.75,
+    "shoulder": 0.35,
+    "pitch": 0.28,
+    "minPitch": -0.35,
+    "maxPitch": 1.15,
+    "positionLag": 0.08,
+    "rotationLag": 0.05,
+    "probeRadius": 0.25,
+    "collisionRecoverLag": 0.22
+  },
+  "lockOn": {
+    "maxRange": 28,
+    "maxAngle": 1.35,
+    "rotationLag": 0.12,
+    "blendLag": 0.14,
+    "framing": 0.55,
+    "framingDistancePerMetre": 0.16,
+    "maxExtraDistance": 4.2,
+    "pitch": 0.3,
+    "angleWeight": 1,
+    "distanceWeight": 0.05
+  },
+  "aim": {
+    "distance": 2.8,
+    "shoulder": 0.6,
+    "offset": [0.2, 0.05],
+    "fov": 58,
+    "blendLag": 0.08
+  },
+  "fov": {
+    "base": 68,
+    "kickDecay": 0.2,
+    "max": 108
+  },
+  "shake": {
+    "maxYaw": 0.04,
+    "maxPitch": 0.04,
+    "maxRoll": 0.035,
+    "maxOffset": 0.18,
+    "frequency": 18,
+    "decay": 1.1,
+    "power": 2,
+    "seed": 7
+  }
+}

@@ -1,9 +1,6 @@
-# Raw/unlicensed source material stays out of git until license + IP review is done
-# (Meshy plan/visibility unconfirmed; Green Lantern/Superman marks; real-person likenesses)
-# assets/meshy/: SuperColby + Parkway Pete are CC-BY-4.0 and tracked; Lady Melanie (real-person likeness, OPEN-QUESTIONS Q4) stays out until cleared
-assets/meshy/Meshy_AI_Toilet_Hat_*/
-assets/meshy/melanie_merged.glb
-assets/story_ideas_graphics_and_scripts/
+# Real-person reference photo stays out; character art, Meshy models and parody content are the author's (see assets/meshy/LICENSE.md)
+assets/story_ideas_graphics_and_scripts/EmilyLane_*
+assets/story_ideas_graphics_and_scripts/You-said-*.md
 .tracker/
 out/
 dist/

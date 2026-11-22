@@ -1,0 +1,47 @@
+{
+  "id": "vfx-muck",
+  "name": "Back River Teal Muck",
+  "kind": "sludge",
+  "seed": 19,
+  "field": {
+    "kind": "flow",
+    "flow": [0.25, 0, 0.1],
+    "dps": 5,
+    "area": { "shape": "cylinder", "center": [0, 0, 0], "radius": 6.5, "height": 2 }
+  },
+  "water": {
+    "level": -0.1,
+    "size": [14, 14],
+    "waves": [
+      { "dir": [1, 0], "wavelength": 5, "amplitude": 0.06, "steepness": 0.15, "speed": 0.7 },
+      { "dir": [0.2, 1], "wavelength": 3.5, "amplitude": 0.03, "steepness": 0.1, "speed": 0.5 }
+    ]
+  },
+  "visual": {
+    "foam": 0.25,
+    "color": "#14b8a6",
+    "deepColor": "#063b38",
+    "foamColor": "#99f6e4",
+    "opacity": 0.95
+  },
+  "emitters": [
+    {
+      "id": "muck_bubbles",
+      "rate": 18,
+      "lifetime": [1.0, 2.0],
+      "maxParticles": 90,
+      "shape": { "type": "disc", "radius": 5.5 },
+      "direction": [0, 1, 0],
+      "spread": 10,
+      "speed": [0.25, 0.6],
+      "gravity": [0, 0.15, 0],
+      "size": { "start": 0.1, "end": 0.3 },
+      "blend": "add",
+      "color": [
+        { "t": 0, "c": "#2dd4bf", "a": 0.85 },
+        { "t": 0.8, "c": "#99f6e4", "a": 0.6 },
+        { "t": 1, "c": "#ccfbf1", "a": 0 }
+      ]
+    }
+  ]
+}

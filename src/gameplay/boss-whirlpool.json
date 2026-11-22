@@ -1,0 +1,243 @@
+{
+  "id": "whirlpool-maw",
+  "name": "Whirlpool Charybdis of Back River",
+  "pos": [0, 0, 0],
+  "arena": {
+    "radius": 18,
+    "platforms": [
+      { "center": [10.5, 0, 0], "radius": 2.2, "y": 1.6 },
+      { "center": [-10.5, 0, 0], "radius": 2.2, "y": 1.6 },
+      { "center": [0, 0, 10.5], "radius": 2.2, "y": 1.6 },
+      { "center": [0, 0, -10.5], "radius": 2.2, "y": 1.6 }
+    ]
+  },
+  "core": {
+    "hp": 195,
+    "pos": [0, -0.6, 0],
+    "radius": 2.6,
+    "exposedWhen": { "phase": "p3", "stunned": true },
+    "stunMult": 1.6
+  },
+  "parts": [
+    {
+      "id": "throat",
+      "hp": 80,
+      "pos": [0, -0.4, 0],
+      "radius": 2.3,
+      "weakPoint": { "multiplier": 3.0, "open": ["recovery", "stun"] },
+      "armor": 0.2,
+      "stagger": { "threshold": 36, "duration": 3.5, "decayPerSec": 4 },
+      "regrow": { "time": 16, "hpFrac": 0.55 },
+      "onDeath": { "coreDamageFrac": 0.22, "stagger": 5.0 }
+    },
+    {
+      "id": "lip_east",
+      "hp": 42,
+      "pos": [5.2, 0, 0],
+      "radius": 1.6,
+      "armor": 0,
+      "onDeath": { "coreDamageFrac": 0.06, "stagger": 1.2 }
+    },
+    {
+      "id": "lip_west",
+      "hp": 42,
+      "pos": [-5.2, 0, 0],
+      "radius": 1.6,
+      "armor": 0,
+      "onDeath": { "coreDamageFrac": 0.06, "stagger": 1.2 }
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "openingDelay": 1.6,
+      "gap": [1.8, 2.6],
+      "maxConcurrent": 1,
+      "attacks": [
+        {
+          "id": "debris_arc",
+          "weight": 2,
+          "cooldown": 3.0,
+          "windup": 1.35,
+          "active": 0.25,
+          "recovery": 1.1,
+          "damage": 34,
+          "zone": { "shape": "circle", "at": "target", "r": 2.8, "lockFrac": 0.35 },
+          "warning": { "vfx": "ripples", "sfx": "splash_rise", "decal": "circle" }
+        },
+        {
+          "id": "surge_ring",
+          "weight": 1,
+          "cooldown": 5.8,
+          "windup": 1.25,
+          "active": 0.3,
+          "recovery": 1.4,
+          "damage": 40,
+          "zone": { "shape": "ring", "rInner": 4.5, "rOuter": 7.5, "maxY": 0.9 },
+          "warning": { "vfx": "water_drop", "sfx": "hum_rise", "decal": "ring" }
+        },
+        {
+          "id": "gulp",
+          "part": "throat",
+          "weight": 1.2,
+          "cooldown": 6.5,
+          "windup": 1.2,
+          "active": 0.3,
+          "recovery": 3.0,
+          "damage": 30,
+          "zone": { "shape": "circle", "r": 3.2 },
+          "warning": { "vfx": "level_drop", "sfx": "gulp_rise", "decal": "circle" }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "enter": { "partsDown": 1 },
+      "transition": { "invuln": 1.5 },
+      "reviveParts": ["lip_east", "lip_west"],
+      "gap": [1.5, 2.2],
+      "maxConcurrent": 2,
+      "attacks": [
+        {
+          "id": "debris_arc",
+          "weight": 2,
+          "cooldown": 2.6,
+          "windup": 1.25,
+          "active": 0.25,
+          "recovery": 1.0,
+          "damage": 36,
+          "zone": { "shape": "circle", "at": "target", "r": 2.8, "lockFrac": 0.35 },
+          "warning": { "vfx": "ripples", "sfx": "splash_rise", "decal": "circle" }
+        },
+        {
+          "id": "surge_ring",
+          "weight": 1,
+          "cooldown": 5.0,
+          "windup": 1.2,
+          "active": 0.3,
+          "recovery": 1.3,
+          "damage": 42,
+          "zone": { "shape": "ring", "rInner": 4.5, "rOuter": 7.5, "maxY": 0.9 },
+          "warning": { "vfx": "water_drop", "sfx": "hum_rise", "decal": "ring" }
+        },
+        {
+          "id": "current_sweep",
+          "weight": 1,
+          "cooldown": 6.5,
+          "windup": 1.2,
+          "active": 1.3,
+          "recovery": 1.3,
+          "damage": 40,
+          "zone": { "shape": "sweep", "r": 13.5, "width": 1.8, "arc": [-120, 120], "maxY": 0.8 },
+          "warning": { "vfx": "current_line", "sfx": "rush_rise", "decal": "arc" }
+        },
+        {
+          "id": "gulp",
+          "part": "throat",
+          "weight": 1.2,
+          "cooldown": 5.5,
+          "windup": 1.1,
+          "active": 0.3,
+          "recovery": 3.0,
+          "damage": 32,
+          "zone": { "shape": "circle", "r": 3.2 },
+          "warning": { "vfx": "level_drop", "sfx": "gulp_rise", "decal": "circle" }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "enter": { "hpBelow": 0.58 },
+      "transition": { "invuln": 1.8 },
+      "gap": [1.3, 1.9],
+      "maxConcurrent": 2,
+      "attacks": [
+        {
+          "id": "debris_arc",
+          "weight": 2,
+          "cooldown": 2.2,
+          "windup": 1.2,
+          "active": 0.25,
+          "recovery": 0.9,
+          "damage": 38,
+          "zone": { "shape": "circle", "at": "target", "r": 3.0, "lockFrac": 0.35 },
+          "warning": { "vfx": "ripples", "sfx": "splash_rise", "decal": "circle" }
+        },
+        {
+          "id": "funnel_ring",
+          "weight": 1,
+          "cooldown": 4.8,
+          "windup": 1.2,
+          "active": 0.3,
+          "recovery": 1.2,
+          "damage": 44,
+          "zone": { "shape": "ring", "rInner": 4.0, "rOuter": 7.5, "maxY": 0.9 },
+          "warning": { "vfx": "water_drop", "sfx": "hum_rise", "decal": "ring" }
+        },
+        {
+          "id": "gulp",
+          "part": "throat",
+          "weight": 1.2,
+          "cooldown": 5.0,
+          "windup": 1.0,
+          "active": 0.3,
+          "recovery": 3.0,
+          "damage": 32,
+          "requires": { "partsAlive": ["throat"] },
+          "zone": { "shape": "circle", "r": 3.2 },
+          "warning": { "vfx": "level_drop", "sfx": "gulp_rise", "decal": "circle" }
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "whirl",
+      "kind": "vortex",
+      "start": 1,
+      "center": [0, 0, 0],
+      "radius": 17,
+      "strength": 3.1,
+      "falloff": 1.2,
+      "swirl": 0.55,
+      "ramp": 3,
+      "coreRadius": 2.2,
+      "coreDps": 12,
+      "resistFactor": 0.3,
+      "pulse": { "period": 12, "active": 4, "telegraph": 1.5, "idle": 0.3 },
+      "warning": { "vfx": "hum_ring", "sfx": "hum_rise", "ui": "ring_pulse" }
+    },
+    {
+      "id": "debris_rain",
+      "kind": "debris",
+      "phase": "p2",
+      "start": 4,
+      "interval": 3.2,
+      "count": 2,
+      "r": 2.2,
+      "damage": 12,
+      "telegraph": 1.4,
+      "aimAtTarget": 0.35,
+      "area": { "center": [0, 0, 0], "radius": 16 },
+      "warning": { "vfx": "shadow_circle", "sfx": "whistle" }
+    },
+    {
+      "id": "tide",
+      "kind": "flood",
+      "phase": "p2",
+      "start": 6,
+      "fromY": 0,
+      "toY": 1.15,
+      "rise": 14,
+      "duration": 22,
+      "dps": 6,
+      "warning": { "vfx": "water_rise", "sfx": "gush" }
+    }
+  ],
+  "enrage": {
+    "afterSeconds": 170,
+    "speedMult": 1.15,
+    "damageMult": 1.1,
+    "windupMult": 1.0
+  }
+}

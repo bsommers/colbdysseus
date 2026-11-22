@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "melanie-anim",
+  "parameters": {
+    "speed": { "type": "float", "default": 0 },
+    "rescued": { "type": "bool", "default": false }
+  },
+  "rootMotion": { "mode": "none", "bone": "spine" },
+  "layers": [
+    {
+      "name": "base",
+      "entry": "seated",
+      "states": {
+        "seated": { "clip": "air_squat", "speed": 0.25 },
+        "walk": {
+          "blend": {
+            "param": "speed",
+            "points": [
+              { "at": 0.5, "clip": "Walking" },
+              { "at": 3.2, "clip": "Running" }
+            ]
+          }
+        }
+      },
+      "transitions": [
+        { "from": "seated", "to": "walk", "conditions": [{ "param": "rescued", "op": "==", "value": true }], "duration": 0.2 },
+        { "from": "walk", "to": "seated", "conditions": [{ "param": "rescued", "op": "==", "value": false }], "duration": 0.2 }
+      ]
+    }
+  ]
+}

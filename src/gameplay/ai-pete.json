@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "id": "pete",
+  "role": "melee",
+  "stats": { "moveSpeed": 4.3, "turnRate": 9, "radius": 0.5, "eyeHeight": 1.55 },
+  "perception": { "sightRange": 24, "fovDeg": 220, "awareness": 6.0, "hearRadius": 12, "memorySec": 8 },
+  "leash": { "radius": 24 },
+  "moves": {
+    "boxing_combo": { "range": { "min": 0, "max": 2.1 }, "cooldown": 1.15, "duration": 0.72 },
+    "gloop_toss": { "range": { "min": 3.5, "max": 12 }, "cooldown": 2.8, "duration": 0.82, "needsLos": true }
+  },
+  "tree": {
+    "type": "selector",
+    "children": [
+      {
+        "type": "sequence",
+        "children": [
+          { "type": "condition", "test": "hasTarget" },
+          {
+            "type": "selector",
+            "children": [
+              { "type": "action", "do": "attack", "move": "boxing_combo" },
+              { "type": "action", "do": "attack", "move": "gloop_toss" },
+              { "type": "action", "do": "path", "to": "target", "stop": 1.6 }
+            ]
+          }
+        ]
+      },
+      { "type": "action", "do": "orbit", "to": "spawn", "radius": 2.5, "speed": 0.5 }
+    ]
+  }
+}

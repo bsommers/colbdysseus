@@ -1,0 +1,322 @@
+{
+  "id": "waste-beast",
+  "name": "The Waste Beast (Chimera of Back River)",
+  "pos": [0, 0, 0],
+  "arena": { "radius": 18, "platforms": [] },
+  "core": {
+    "hp": 195,
+    "pos": [0, 0, 0],
+    "radius": 2.4,
+    "exposedWhen": { "partsDownAtLeast": 3 },
+    "stunMult": 1.65
+  },
+  "parts": [
+    {
+      "id": "lion_head",
+      "hp": 52,
+      "pos": [0, 2.2, -3.8],
+      "radius": 1.35,
+      "weakPoint": { "multiplier": 2.2, "open": ["recovery", "stun"] },
+      "armor": 0.2,
+      "stagger": { "threshold": 28, "duration": 3.5, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.08, "stagger": 2.0 },
+      "regrow": { "time": 24, "hpFrac": 0.5, "blockedBy": "sealed" }
+    },
+    {
+      "id": "goat_pale",
+      "hp": 44,
+      "pos": [3.8, 1.8, -1.6],
+      "radius": 1.2,
+      "weakPoint": { "multiplier": 2.2, "open": ["recovery", "stun"] },
+      "armor": 0.15,
+      "stagger": { "threshold": 24, "duration": 3.2, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.07, "stagger": 1.5 },
+      "regrow": { "time": 22, "hpFrac": 0.55, "blockedBy": "sealed" }
+    },
+    {
+      "id": "goat_dark",
+      "hp": 44,
+      "pos": [-3.8, 1.8, -1.6],
+      "radius": 1.2,
+      "weakPoint": { "multiplier": 2.2, "open": ["recovery", "stun"] },
+      "armor": 0.15,
+      "stagger": { "threshold": 24, "duration": 3.2, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.07, "stagger": 1.5 },
+      "regrow": { "time": 22, "hpFrac": 0.55, "blockedBy": "sealed" }
+    },
+    {
+      "id": "snake_left",
+      "hp": 46,
+      "pos": [-4.6, 1.6, 2.8],
+      "radius": 1.25,
+      "weakPoint": { "multiplier": 2.4, "open": ["recovery", "stun"] },
+      "armor": 0.2,
+      "stagger": { "threshold": 24, "duration": 3.5, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.08, "stagger": 1.5 },
+      "regrow": { "time": 22, "hpFrac": 0.55, "blockedBy": "sealed" }
+    },
+    {
+      "id": "snake_right",
+      "hp": 46,
+      "pos": [4.6, 1.6, 2.8],
+      "radius": 1.25,
+      "weakPoint": { "multiplier": 2.4, "open": ["recovery", "stun"] },
+      "armor": 0.2,
+      "stagger": { "threshold": 24, "duration": 3.5, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.08, "stagger": 1.5, "enrageSpeed": 1.08 },
+      "regrow": { "time": 22, "hpFrac": 0.55, "blockedBy": "sealed" }
+    },
+    {
+      "id": "tail_whip",
+      "hp": 42,
+      "pos": [0, 1.4, 4.4],
+      "radius": 1.2,
+      "weakPoint": { "multiplier": 2.3, "open": ["recovery", "stun"] },
+      "armor": 0.15,
+      "stagger": { "threshold": 22, "duration": 3.2, "decayPerSec": 4 },
+      "onDeath": { "coreDamageFrac": 0.07, "stagger": 1.5 },
+      "regrow": { "time": 22, "hpFrac": 0.55, "blockedBy": "sealed" }
+    }
+  ],
+  "phases": [
+    {
+      "id": "p1",
+      "openingDelay": 1.4,
+      "gap": [1.5, 2.2],
+      "maxConcurrent": 1,
+      "attacks": [
+        {
+          "id": "lion_pounce",
+          "part": "lion_head",
+          "weight": 2,
+          "cooldown": 3.8,
+          "windup": 1.05,
+          "active": 0.22,
+          "recovery": 1.5,
+          "damage": 26,
+          "zone": { "shape": "line", "length": 11, "width": 2.4 },
+          "warning": { "vfx": "throat_glow", "sfx": "roar_rise", "decal": "lane" }
+        },
+        {
+          "id": "goat_spit_pale",
+          "part": "goat_pale",
+          "weight": 2,
+          "cooldown": 3.8,
+          "windup": 1.35,
+          "active": 0.25,
+          "recovery": 1.3,
+          "damage": 22,
+          "zone": { "shape": "circle", "at": "target", "r": 2.9, "lockFrac": 0.35 },
+          "warning": { "vfx": "muck_circle", "sfx": "spit_gurgle", "decal": "circle" }
+        },
+        {
+          "id": "goat_ram_dark",
+          "part": "goat_dark",
+          "weight": 1.5,
+          "cooldown": 4.2,
+          "windup": 1.1,
+          "active": 0.22,
+          "recovery": 1.4,
+          "damage": 24,
+          "zone": { "shape": "cone", "r": 8.5, "angle": 52 },
+          "warning": { "vfx": "horn_glow", "sfx": "hoof_stomp", "decal": "cone" }
+        },
+        {
+          "id": "snake_sweep_l",
+          "part": "snake_left",
+          "weight": 1.5,
+          "cooldown": 6.0,
+          "windup": 1.1,
+          "active": 1.1,
+          "recovery": 1.5,
+          "damage": 28,
+          "zone": { "shape": "sweep", "r": 8.5, "width": 1.7, "arc": [-90, 90], "maxY": 0.8 },
+          "warning": { "vfx": "neck_coil", "sfx": "hiss_sweep", "decal": "arc" }
+        },
+        {
+          "id": "snake_bite_r",
+          "part": "snake_right",
+          "weight": 1.5,
+          "cooldown": 4.0,
+          "windup": 1.0,
+          "active": 0.2,
+          "recovery": 1.4,
+          "damage": 24,
+          "zone": { "shape": "line", "length": 10.5, "width": 2.2 },
+          "warning": { "vfx": "throat_glow", "sfx": "hiss_rise", "decal": "lane" }
+        },
+        {
+          "id": "tail_lash",
+          "part": "tail_whip",
+          "weight": 1.2,
+          "cooldown": 5.5,
+          "windup": 1.05,
+          "active": 0.9,
+          "recovery": 1.4,
+          "damage": 24,
+          "zone": { "shape": "sweep", "r": 8.0, "width": 1.6, "arc": [-85, 85], "maxY": 0.8 },
+          "warning": { "vfx": "tail_whip", "sfx": "whoosh_rise", "decal": "arc" }
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "enter": { "totalHpBelow": 0.65 },
+      "transition": { "invuln": 1.4, "clearAttacks": true },
+      "reviveParts": ["goat_pale", "snake_left"],
+      "gap": [1.2, 1.7],
+      "maxConcurrent": 2,
+      "attacks": [
+        {
+          "id": "lion_roar",
+          "part": "lion_head",
+          "weight": 1.5,
+          "cooldown": 7.5,
+          "windup": 1.2,
+          "active": 0.25,
+          "recovery": 1.7,
+          "damage": 24,
+          "zone": { "shape": "ring", "rInner": 4.0, "rOuter": 7.0, "maxY": 0.85 },
+          "warning": { "vfx": "shock_ring", "sfx": "roar_rise", "decal": "ring" }
+        },
+        {
+          "id": "goat_spit_pale",
+          "part": "goat_pale",
+          "weight": 2,
+          "cooldown": 3.2,
+          "windup": 1.25,
+          "active": 0.25,
+          "recovery": 1.2,
+          "damage": 24,
+          "zone": { "shape": "circle", "at": "target", "r": 3.0, "lockFrac": 0.35 },
+          "warning": { "vfx": "muck_circle", "sfx": "spit_gurgle", "decal": "circle" }
+        },
+        {
+          "id": "goat_ram_dark",
+          "part": "goat_dark",
+          "weight": 1.5,
+          "cooldown": 3.6,
+          "windup": 1.0,
+          "active": 0.22,
+          "recovery": 1.2,
+          "damage": 25,
+          "zone": { "shape": "cone", "r": 8.5, "angle": 52 },
+          "warning": { "vfx": "horn_glow", "sfx": "hoof_stomp", "decal": "cone" }
+        },
+        {
+          "id": "snake_sweep_l",
+          "part": "snake_left",
+          "weight": 1.5,
+          "cooldown": 5.2,
+          "windup": 1.05,
+          "active": 1.05,
+          "recovery": 1.35,
+          "damage": 28,
+          "zone": { "shape": "sweep", "r": 8.5, "width": 1.7, "arc": [-90, 90], "maxY": 0.8 },
+          "warning": { "vfx": "neck_coil", "sfx": "hiss_sweep", "decal": "arc" }
+        },
+        {
+          "id": "snake_sweep_r",
+          "part": "snake_right",
+          "weight": 1.5,
+          "cooldown": 5.2,
+          "windup": 1.05,
+          "active": 1.05,
+          "recovery": 1.35,
+          "damage": 28,
+          "zone": { "shape": "sweep", "r": 8.5, "width": 1.7, "arc": [90, -90], "maxY": 0.8 },
+          "warning": { "vfx": "neck_coil", "sfx": "hiss_sweep", "decal": "arc" }
+        },
+        {
+          "id": "tail_lash",
+          "part": "tail_whip",
+          "weight": 1.2,
+          "cooldown": 5.0,
+          "windup": 1.0,
+          "active": 0.9,
+          "recovery": 1.3,
+          "damage": 26,
+          "zone": { "shape": "sweep", "r": 8.0, "width": 1.6, "arc": [-85, 85], "maxY": 0.8 },
+          "warning": { "vfx": "tail_whip", "sfx": "whoosh_rise", "decal": "arc" }
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "enter": { "hpBelow": 0.42 },
+      "transition": { "invuln": 1.6, "heal": 0.04 },
+      "gap": [1.0, 1.45],
+      "maxConcurrent": 2,
+      "attacks": [
+        {
+          "id": "flare_beam",
+          "weight": 2,
+          "cooldown": 6.5,
+          "windup": 1.3,
+          "active": 1.8,
+          "recovery": 1.6,
+          "damage": 32,
+          "zone": { "shape": "sweep", "r": 12.5, "width": 1.5, "arc": [-140, 140], "maxY": 0.8 },
+          "warning": { "vfx": "beam_line", "sfx": "charge_rise", "decal": "arc" }
+        },
+        {
+          "id": "lion_pounce",
+          "part": "lion_head",
+          "weight": 2,
+          "cooldown": 3.0,
+          "windup": 0.95,
+          "active": 0.22,
+          "recovery": 1.2,
+          "damage": 28,
+          "zone": { "shape": "line", "length": 11, "width": 2.4 },
+          "warning": { "vfx": "throat_glow", "sfx": "roar_rise", "decal": "lane" }
+        },
+        {
+          "id": "snake_bite_r",
+          "part": "snake_right",
+          "weight": 1.5,
+          "cooldown": 3.0,
+          "windup": 0.95,
+          "active": 0.2,
+          "recovery": 1.1,
+          "damage": 26,
+          "zone": { "shape": "line", "length": 10.5, "width": 2.2 },
+          "warning": { "vfx": "throat_glow", "sfx": "hiss_rise", "decal": "lane" }
+        },
+        {
+          "id": "goat_spit_pale",
+          "part": "goat_pale",
+          "weight": 1.5,
+          "cooldown": 3.0,
+          "windup": 1.15,
+          "active": 0.25,
+          "recovery": 1.0,
+          "damage": 25,
+          "zone": { "shape": "circle", "at": "target", "r": 3.0, "lockFrac": 0.35 },
+          "warning": { "vfx": "muck_circle", "sfx": "spit_gurgle", "decal": "circle" }
+        }
+      ]
+    }
+  ],
+  "hazards": [
+    {
+      "id": "muck_gas",
+      "kind": "gas",
+      "phase": "p3",
+      "start": 5,
+      "windup": 2.0,
+      "radius": 2.8,
+      "growTo": 4.2,
+      "grow": 10,
+      "dps": 6,
+      "center": [9, 0, 9],
+      "warning": { "vfx": "green_haze", "sfx": "vent_hiss" }
+    }
+  ],
+  "enrage": {
+    "afterSeconds": 180,
+    "speedMult": 1.2,
+    "damageMult": 1.15,
+    "windupMult": 1.0
+  }
+}

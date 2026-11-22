@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "id": "charger",
+  "role": "charger",
+  "stats": { "moveSpeed": 3.8, "turnRate": 7, "radius": 0.55, "eyeHeight": 1.6 },
+  "perception": { "sightRange": 20, "fovDeg": 180, "awareness": 5.0, "hearRadius": 9, "memorySec": 7 },
+  "leash": { "radius": 30 },
+  "moves": {
+    "slam": { "range": { "min": 0, "max": 2.3 }, "cooldown": 1.4, "duration": 0.8 },
+    "rush": { "range": { "min": 2.4, "max": 11 }, "cooldown": 3.0, "duration": 1.0 }
+  },
+  "tree": {
+    "type": "selector",
+    "children": [
+      {
+        "type": "sequence",
+        "children": [
+          { "type": "condition", "test": "hasTarget" },
+          {
+            "type": "selector",
+            "children": [
+              { "type": "action", "do": "attack", "move": "slam" },
+              {
+                "type": "sequence",
+                "children": [
+                  { "type": "condition", "test": "inRange", "min": 3.5, "max": 11.0 },
+                  { "type": "condition", "test": "moveReady", "move": "rush" },
+                  { "type": "action", "do": "charge", "windup": 0.65, "speed": 2.4, "maxDist": 9, "hitDist": 1.8, "hitMove": "slam", "recover": 0.7 }
+                ]
+              },
+              { "type": "action", "do": "path", "to": "target", "stop": 1.8 }
+            ]
+          }
+        ]
+      },
+      { "type": "action", "do": "wander", "radius": 3.0 }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "vfx-whirlpool",
+  "name": "Back River Whirlpool Maw",
+  "kind": "whirlpool",
+  "seed": 7,
+  "field": {
+    "kind": "vortex",
+    "center": [0, 0, 0],
+    "radius": 17,
+    "strength": 3.1,
+    "falloff": 1.2,
+    "swirl": 0.55,
+    "ramp": 3,
+    "coreRadius": 2.2,
+    "coreDps": 12,
+    "resistFactor": 0.3,
+    "pulse": { "period": 12, "active": 4, "telegraph": 1.5, "idle": 0.3 }
+  },
+  "water": {
+    "level": 0,
+    "size": [42, 42],
+    "waves": [
+      { "dir": [1, 0.3], "wavelength": 9, "amplitude": 0.16, "steepness": 0.35 },
+      { "dir": [-0.4, 1], "wavelength": 5, "amplitude": 0.08, "steepness": 0.28 }
+    ]
+  },
+  "visual": {
+    "swirlRate": 1.75,
+    "twist": 3.6,
+    "arms": 6,
+    "foam": 0.72,
+    "depth": 2.8,
+    "funnelPower": 2,
+    "color": "#1e6e7d",
+    "deepColor": "#04161e",
+    "foamColor": "#dff7f7"
+  },
+  "emitters": [
+    {
+      "id": "spray",
+      "rate": 110,
+      "lifetime": [0.8, 1.5],
+      "maxParticles": 380,
+      "shape": { "type": "disc", "radius": 3.2 },
+      "direction": [0, 1, 0],
+      "spread": 28,
+      "speed": [1.8, 3.8],
+      "gravity": [0, -6.5, 0],
+      "size": { "start": 0.14, "end": 0.04 },
+      "blend": "mix",
+      "color": [
+        { "t": 0, "c": "#e6f6f7", "a": 0.85 },
+        { "t": 1, "c": "#bfe4e8", "a": 0 }
+      ]
+    }
+  ]
+}

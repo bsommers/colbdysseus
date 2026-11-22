@@ -1,0 +1,32 @@
+{
+  "id": "waste-tail",
+  "description": "Long whipping Chimera tail limb for the Waste Beast.",
+  "segments": 7,
+  "segmentLength": 1.1,
+  "lengthTaper": 0.78,
+  "radius": { "base": 0.55, "tip": 0.25 },
+  "root": { "pos": [0, 1.3, 2.2], "dir": [0, 0.6, 0.8] },
+  "solver": "fabrik",
+  "iterations": 8,
+  "maxBend": 38,
+  "maxBase": 65,
+  "restFrac": 0.85,
+  "seek": { "range": 18, "speed": 4.8, "height": 1.1 },
+  "sway": { "amp": 0.06, "freq": 0.4 },
+  "sever": { "allowed": true, "minKeep": 2 },
+  "regrow": { "delay": 6, "interval": 1.3 },
+  "motions": {
+    "sweep": {
+      "kind": "sweep",
+      "windup": 0.95,
+      "strike": 0.75,
+      "recover": 1.1,
+      "arc": [-95, 95],
+      "radius": 7.5,
+      "height": 0.55,
+      "damage": 22,
+      "hitSegments": 3,
+      "warning": { "vfx": "tail_whip" }
+    }
+  }
+}

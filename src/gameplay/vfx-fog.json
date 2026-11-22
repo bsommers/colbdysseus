@@ -1,0 +1,29 @@
+{
+  "id": "vfx-fog",
+  "name": "Memory & Marsh Fog",
+  "kind": "steam",
+  "seed": 47,
+  "field": {
+    "kind": "none"
+  },
+  "emitters": [
+    {
+      "id": "mist_wisp",
+      "rate": 16,
+      "lifetime": [1.6, 2.8],
+      "maxParticles": 100,
+      "shape": { "type": "disc", "radius": 4.5 },
+      "direction": [0, 1, 0],
+      "spread": 30,
+      "speed": [0.15, 0.45],
+      "gravity": [0, 0.05, 0],
+      "size": { "start": 0.45, "end": 1.1 },
+      "blend": "mix",
+      "color": [
+        { "t": 0, "c": "#a5f3fc", "a": 0.35 },
+        { "t": 0.5, "c": "#bae6fd", "a": 0.25 },
+        { "t": 1, "c": "#e0f2fe", "a": 0 }
+      ]
+    }
+  ]
+}
