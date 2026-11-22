@@ -10,5 +10,6 @@
     "test": "node --test test/*.test.mjs test/lib/*.test.mjs test/kits/*.test.mjs",
     "lint:imports": "node tools/check-imports.mjs",
     "validate:assets": "node tools/validate-assets.mjs"
-  }
+  },
+  "license": "Apache-2.0"
 }

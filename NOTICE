@@ -1,0 +1,9 @@
+Colbdysseus
+Copyright 2026 Bill Sommers
+
+Source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Not covered by Apache-2.0:
+- assets/meshy/ (character models): CC-BY-4.0, see assets/meshy/LICENSE.md
+- assets/story_ideas_graphics_and_scripts/ and the characters, story and artwork: copyright Bill Sommers; see that folder's terms
+- vendor/three/: third-party, under its own licence (vendor/three/LICENSE)
